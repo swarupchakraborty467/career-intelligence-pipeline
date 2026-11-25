@@ -1,0 +1,12 @@
+certifications:
+  - id: "ibm_data_analyst_certificate"
+    name: "IBM Data Analyst Professional Certificate"
+    issuer: "Coursera"
+    issue_date: "2026-10-17"
+    credential_url: "https://coursera.org/verify/professional-cert/X99QK4HH6IU7" # Optional if local file exists
+  
+  - id: "data_pipeline_with_airflow"
+    name: "Building Data Pipelines with Apache Airflow"
+    issuer: "365 Data Science"
+    issue_date: "2026-11-19"
+    credential_url: "https://learn.365datascience.com/c/e2ad33a498/"

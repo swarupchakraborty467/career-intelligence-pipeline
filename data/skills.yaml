@@ -1,0 +1,22 @@
+skills:
+  - name: "SQL"
+    category: "Languages & Querying"
+    proficiency: "intermediate" # beginner | intermediate | advanced
+    last_updated: "2026-11-25"
+    evidence_refs:
+      - "ecommerce_gcp_airflow_pipeline"
+
+  - name: "Python"
+    category: "Languages & Querying"
+    proficiency: "intermediate"
+    last_updated: "2026-11-25"
+    evidence_refs:
+      - "ecommerce_gcp_airflow_pipeline"
+    
+
+  - name: "Apache Airflow"
+    category: "Data Engineering & Cloud"
+    proficiency: "beginner"
+    last_updated: "2026-11-25"
+    evidence_refs:
+      - "ecommerce_gcp_airflow_pipeline"

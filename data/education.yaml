@@ -1,0 +1,12 @@
+education:
+  - id: "uem_btech_cse"
+    institution: "University of Engineering & Management (UEM), Kolkata"
+    degree: "B.Tech in Computer Science and Technology"
+    start_date: "2023-06"
+    end_date: "2027-05"
+    status: "in_progress"
+    grade: "7.1 CGPA" 
+    relevant_coursework:
+      - "Database Management Systems"
+      - "Cloud Computing & IoT"
+      - "Data Science & Analytics"

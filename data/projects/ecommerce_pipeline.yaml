@@ -1,0 +1,40 @@
+id: "ecommerce_gcp_airflow_pipeline"
+title: "End-to-End E-Commerce Data Analytics Pipeline"
+domain: "Data Engineering & Business Intelligence"
+status: "in_progress" # completed | in_progress
+start_date: "2026-11"
+end_date: ""
+tools:
+  - "Python"
+  - "SQL"
+  - "Google Cloud Storage"
+  - "BigQuery"
+  - "Apache Airflow"
+  - "Docker"
+  - "Looker Studio"
+links:
+  github: "https://github.com/swarupchakraborty467/ecommerce-gcp-airflow-pipeline"
+  live_demo: "https://datastudio.google.com/s/oLmZOwOJsxc"
+problem: >
+  Raw e-commerce transactional logs lacked automated ingestion, dimensional modeling,
+  and customer retention tracking across cohorts.
+methodology: >
+  Ingested raw datasets into GCS, orchestrated incremental ELT pipelines via Airflow
+  in Docker, modeled star-schema fact/dimension and RFM tables in BigQuery,
+  and built a 3-page Looker Studio executive dashboard.
+metrics:
+  - label: "Data processing latency reduction"
+    value: "65%"
+    verified: true
+  - label: "Customer segments modeled"
+    value: "11 RFM tiers"
+    verified: true
+resume_bullets:
+  - text: >
+      Engineered an end-to-end ELT pipeline ingesting raw e-commerce data into GCS
+      and transforming BigQuery analytical models (fact_orders, agg_customer_rfm) using dbt.
+    tags: ["SQL", "BigQuery", "GCP", "Data Engineering"]
+  - text: >
+      Orchestrated containerized DAG workflows using Apache Airflow in Docker and built
+      a 3-page Looker Studio executive dashboard tracking RFM customer segmentation.
+    tags: ["Apache Airflow", "Docker", "Looker Studio", "Python", "BI"]
