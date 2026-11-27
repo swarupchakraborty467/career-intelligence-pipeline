@@ -1,0 +1,110 @@
+\documentclass[letterpaper,10pt]{article}
+
+\usepackage[left=0.55in, top=0.5in, right=0.55in, bottom=0.5in]{geometry}
+\usepackage{enumitem}
+\usepackage[colorlinks=true, urlcolor=blue, pdfnewwindow=true]{hyperref}
+\usepackage{titlesec}
+\usepackage{tabularx}
+
+\pagestyle{empty}
+\raggedbottom
+\raggedright
+\setlength{\tabcolsep}{0in}
+
+% Clean ATS-friendly section formatting
+\titleformat{\section}{
+  \vspace{-6pt}\scshape\raggedright\large\bfseries
+}{}{0em}{}[\titlerule \vspace{-4pt}]
+
+\begin{document}
+
+%---------- HEADER ----------
+\begin{center}
+    {\Huge \bfseries \VAR{profile.name}} \\ \vspace{3pt}
+    \small \VAR{profile.location} $\cdot$ \VAR{profile.phone} $\cdot$
+    \href{mailto:\VAR{profile.email}}{\VAR{profile.email}} \\ \vspace{2pt}
+    \BLOCK{if profile.links is mapping}
+        \BLOCK{for label, url in profile.links.items()}
+            \href{\VAR{url}}{\VAR{url}}\BLOCK{if not loop.last} $\cdot$ \BLOCK{endif}
+        \BLOCK{endfor}
+    \BLOCK{endif}
+\end{center}
+
+%---------- SUMMARY ----------
+\section{Summary}
+\small{\VAR{profile.summary}}
+
+%---------- SKILLS ----------
+\section{Technical Skills}
+\begin{itemize}[leftmargin=0.15in, label={}, itemsep=1pt, parsep=0pt]
+\BLOCK{for category, skill_list in skills_by_category.items()}
+    \item \small{\textbf{\VAR{category}:} \VAR{skill_list | join(', ')}}
+\BLOCK{endfor}
+\end{itemize}
+
+%---------- PROJECTS ----------
+\section{Projects}
+\BLOCK{for proj in projects}
+\begin{tabularx}{\textwidth}{X r}
+    \textbf{\VAR{proj.title}} \textit{(\VAR{proj.tools | join(', ')})} & \textbf{\VAR{proj.start_date} -- \VAR{proj.end_date}} \\
+\end{tabularx}
+\vspace{-2pt}
+\begin{itemize}[leftmargin=0.18in, itemsep=1pt, parsep=0pt]
+    \BLOCK{for bullet in proj.resume_bullets}
+    \item \small{\VAR{bullet.text}}
+    \BLOCK{endfor}
+    \BLOCK{if proj.metrics}
+    \item \small{\textbf{Key Outcomes:}
+        \BLOCK{for m in proj.metrics}
+            \VAR{m.label}: \VAR{m.value}\BLOCK{if not loop.last}; \BLOCK{endif}
+        \BLOCK{endfor}
+    }
+    \BLOCK{endif}
+\end{itemize}
+\vspace{2pt}
+\BLOCK{endfor}
+
+%---------- EXPERIENCE (Rendered only if entries exist) ----------
+\BLOCK{if experience}
+\section{Experience}
+\BLOCK{for exp in experience}
+\begin{tabularx}{\textwidth}{X r}
+    \textbf{\VAR{exp.role}} -- \VAR{exp.organization} & \textbf{\VAR{exp.start_date} -- \VAR{exp.end_date}} \\
+\end{tabularx}
+\vspace{-2pt}
+\begin{itemize}[leftmargin=0.18in, itemsep=1pt, parsep=0pt]
+    \BLOCK{for bullet in exp.bullets}
+    \item \small{\VAR{bullet}}
+    \BLOCK{endfor}
+\end{itemize}
+\vspace{2pt}
+\BLOCK{endfor}
+\BLOCK{endif}
+
+%---------- EDUCATION ----------
+\section{Education}
+\BLOCK{for edu in education}
+\begin{tabularx}{\textwidth}{X r}
+    \textbf{\VAR{edu.institution}} & \textbf{\VAR{edu.start_date} -- \VAR{edu.end_date}} \\
+    \textit{\VAR{edu.degree}} (\VAR{edu.grade}) & \\
+\end{tabularx}
+\BLOCK{if edu.relevant_coursework}
+\vspace{-2pt}
+\begin{itemize}[leftmargin=0.15in, label={}, itemsep=0pt, parsep=0pt]
+    \item \small{\textbf{Relevant Coursework:} \VAR{edu.relevant_coursework | join(', ')}}
+\end{itemize}
+\BLOCK{endif}
+\vspace{2pt}
+\BLOCK{endfor}
+
+%---------- CERTIFICATIONS ----------
+\BLOCK{if certifications}
+\section{Certifications \& Training}
+\begin{itemize}[leftmargin=0.18in, itemsep=1pt, parsep=0pt]
+\BLOCK{for cert in certifications}
+    \item \small{\textbf{\VAR{cert.name}} -- \VAR{cert.issuer} (\VAR{cert.issue_date})}
+\BLOCK{endfor}
+\end{itemize}
+\BLOCK{endif}
+
+\end{document}

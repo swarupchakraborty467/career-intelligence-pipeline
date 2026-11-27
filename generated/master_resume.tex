@@ -1,0 +1,91 @@
+\documentclass[letterpaper,10pt]{article}
+
+\usepackage[left=0.55in, top=0.5in, right=0.55in, bottom=0.5in]{geometry}
+\usepackage{enumitem}
+\usepackage[colorlinks=true, urlcolor=blue, pdfnewwindow=true]{hyperref}
+\usepackage{titlesec}
+\usepackage{tabularx}
+
+\pagestyle{empty}
+\raggedbottom
+\raggedright
+\setlength{\tabcolsep}{0in}
+
+% Clean ATS-friendly section formatting
+\titleformat{\section}{
+  \vspace{-6pt}\scshape\raggedright\large\bfseries
+}{}{0em}{}[\titlerule \vspace{-4pt}]
+
+\begin{document}
+
+%---------- HEADER ----------
+\begin{center}
+    {\Huge \bfseries Swarup Chakraborty} \\ \vspace{3pt}
+    \small Kolkata, West Bengal, India $\cdot$ +91-7810881896 $\cdot$
+    \href{mailto:cswarupforcode59@gmail.com}{cswarupforcode59@gmail.com} \\ \vspace{2pt}
+            \href{https://github.com/swarupchakraborty467}{https://github.com/swarupchakraborty467} $\cdot$             \href{https://linkedin.com/in/swarup-chakraborty-228296277}{https://linkedin.com/in/swarup-chakraborty-228296277}\end{center}
+
+%---------- SUMMARY ----------
+\section{Summary}
+\small{Final-year Computer Science \& Technology undergraduate focused on SQL, Python, cloud data pipelines on GCP, and automated analytical workflows.}
+
+%---------- SKILLS ----------
+\section{Technical Skills}
+\begin{itemize}[leftmargin=0.15in, label={}, itemsep=1pt, parsep=0pt]
+    \item \small{\textbf{Languages \& Querying:} SQL, Python}
+    \item \small{\textbf{Data Analysis \& ML:} Pandas \& NumPy}
+    \item \small{\textbf{Data Engineering \& Cloud:} Apache Airflow}
+    \item \small{\textbf{Cloud \& Data Warehousing:} BigQuery, Google Cloud Storage}
+    \item \small{\textbf{Data Engineering \& Orchestration:} dbt}
+    \item \small{\textbf{DevOps \& Tooling:} Docker}
+    \item \small{\textbf{BI \& Visualization:} Looker Studio}
+\end{itemize}
+
+%---------- PROJECTS ----------
+\section{Projects}
+\begin{tabularx}{\textwidth}{X r}
+    \textbf{Career Intelligence \& Resume Automation Pipeline} \textit{(Python, YAML, Pydantic, pytest, GitHub Actions, LaTeX)} & \textbf{2026-11 -- } \\
+\end{tabularx}
+\vspace{-2pt}
+\begin{itemize}[leftmargin=0.18in, itemsep=1pt, parsep=0pt]
+    \item \small{Engineered a relational career-data management pipeline in Python and YAML using Pydantic v2 to enforce referential integrity between skills, projects, and verified evidence.}
+    \item \small{\textbf{Key Outcomes:}
+            Schema \& referential validation coverage: 100\% automated gating    }
+\end{itemize}
+\vspace{2pt}
+\begin{tabularx}{\textwidth}{X r}
+    \textbf{End-to-End E-Commerce Data Analytics Pipeline} \textit{(Python, SQL, Google Cloud Storage, BigQuery, Apache Airflow, Docker, Looker Studio)} & \textbf{2026-11 -- } \\
+\end{tabularx}
+\vspace{-2pt}
+\begin{itemize}[leftmargin=0.18in, itemsep=1pt, parsep=0pt]
+    \item \small{Engineered an end-to-end ELT pipeline ingesting raw e-commerce data into GCS and transforming BigQuery analytical models (fact\_orders, agg\_customer\_rfm) using dbt.}
+    \item \small{Orchestrated containerized DAG workflows using Apache Airflow in Docker and built a 3-page Looker Studio executive dashboard tracking RFM customer segmentation.}
+    \item \small{\textbf{Key Outcomes:}
+            Data processing latency reduction: 65\%;             Customer segments modeled: 11 RFM tiers    }
+\end{itemize}
+\vspace{2pt}
+
+%---------- EXPERIENCE (Rendered only if entries exist) ----------
+
+%---------- EDUCATION ----------
+\section{Education}
+\begin{tabularx}{\textwidth}{X r}
+    \textbf{Institute of Engineering \& Management (IEM), Kolkata} & \textbf{2023-06 -- 2027-05} \\
+    \textit{B.Tech in Computer Science and Technology} (7.1 CGPA) & \\
+\end{tabularx}
+\vspace{-2pt}
+\begin{itemize}[leftmargin=0.15in, label={}, itemsep=0pt, parsep=0pt]
+    \item \small{\textbf{Relevant Coursework:} Database Management Systems, Cloud Computing \& IoT, Data Science \& Analytics}
+\end{itemize}
+\vspace{2pt}
+
+%---------- CERTIFICATIONS ----------
+\section{Certifications \& Training}
+\begin{itemize}[leftmargin=0.18in, itemsep=1pt, parsep=0pt]
+    \item \small{\textbf{IBM Data Analyst Professional Certificate} -- Coursera (2026-10-17)}
+    \item \small{\textbf{Building Data Pipelines with Apache Airflow} -- 365 Data Science (2026-11-19)}
+    \item \small{\textbf{SQL\_by\_365\_DataScience} -- 365 Data Science (2026-06-02)}
+    \item \small{\textbf{Advanced\_SQL\_by\_365\_DataScience} -- 365 Data Science (2026-06-08)}
+\end{itemize}
+
+\end{document}

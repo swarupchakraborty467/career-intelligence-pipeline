@@ -5,6 +5,9 @@ skills:
     last_updated: "2026-11-25"
     evidence_refs:
       - "ecommerce_gcp_airflow_pipeline"
+      - "ibm_data_analyst_certificate"
+      - "sql_certification"
+      - advanced_sql_certification
 
   - name: "Python"
     category: "Languages & Querying"
@@ -12,11 +15,56 @@ skills:
     last_updated: "2026-11-25"
     evidence_refs:
       - "ecommerce_gcp_airflow_pipeline"
-    
+      - "career_intelligence_pipeline"
+      - "data_pipeline_with_airflow"
 
+  - name: "Pandas & NumPy"
+    category: "Data Analysis & ML"
+    proficiency: "intermediate"
+    last_updated: "2026-11-25"
+    evidence_refs:
+      - "ibm_data_analyst_certificate"
+      - "ecommerce_gcp_airflow_pipeline"
+    
   - name: "Apache Airflow"
     category: "Data Engineering & Cloud"
     proficiency: "beginner"
+    last_updated: "2026-11-25"
+    evidence_refs:
+      - "ecommerce_gcp_airflow_pipeline"
+      - "data_pipeline_with_airflow"
+
+  - name: "BigQuery"
+    category: "Cloud & Data Warehousing"
+    proficiency: "intermediate"
+    last_updated: "2026-11-25"
+    evidence_refs:
+      - "ecommerce_gcp_airflow_pipeline"
+
+  - name: "Google Cloud Storage"
+    category: "Cloud & Data Warehousing"
+    proficiency: "intermediate"
+    last_updated: "2026-11-25"
+    evidence_refs:
+      - "ecommerce_gcp_airflow_pipeline"
+
+  - name: "dbt"
+    category: "Data Engineering & Orchestration"
+    proficiency: "beginner"
+    last_updated: "2026-11-25"
+    evidence_refs:
+      - "ecommerce_gcp_airflow_pipeline"
+
+  - name: "Docker"
+    category: "DevOps & Tooling"
+    proficiency: "beginner"
+    last_updated: "2026-11-25"
+    evidence_refs:
+      - "ecommerce_gcp_airflow_pipeline"
+
+  - name: "Looker Studio"
+    category: "BI & Visualization"
+    proficiency: "intermediate"
     last_updated: "2026-11-25"
     evidence_refs:
       - "ecommerce_gcp_airflow_pipeline"

@@ -2,13 +2,22 @@ import sys
 from pathlib import Path
 import yaml
 from pydantic import ValidationError
-from schemas import (
-    CertificationItem,
-    EducationItem,
-    Profile,
-    ProjectRecord,
-    SkillItem,
-)
+try:
+    from src.schemas import (
+        CertificationItem,
+        EducationItem,
+        Profile,
+        ProjectRecord,
+        SkillItem,
+    )
+except ImportError:
+    from schemas import (
+        CertificationItem,
+        EducationItem,
+        Profile,
+        ProjectRecord,
+        SkillItem,
+    )
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
 DATA_DIR = ROOT_DIR / "data"

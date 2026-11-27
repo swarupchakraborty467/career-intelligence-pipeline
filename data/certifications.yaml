@@ -4,9 +4,25 @@ certifications:
     issuer: "Coursera"
     issue_date: "2026-10-17"
     credential_url: "https://coursera.org/verify/professional-cert/X99QK4HH6IU7" # Optional if local file exists
+    evidence_path: ""
   
   - id: "data_pipeline_with_airflow"
     name: "Building Data Pipelines with Apache Airflow"
     issuer: "365 Data Science"
     issue_date: "2026-11-19"
     credential_url: "https://learn.365datascience.com/c/e2ad33a498/"
+    evidence_path: ""
+
+  - id: "sql_certification"
+    name: "SQL_by_365_DataScience"
+    issuer: "365 Data Science"
+    issue_date: "2026-06-02"
+    credential_url: "https://learn.365datascience.com/c/aedb712dfa/"
+    evidence_path: ""
+
+  - id: "advanced_sql_certification"
+    name: "Advanced_SQL_by_365_DataScience"
+    issuer: "365 Data Science"
+    issue_date: "2026-06-08"
+    credential_url: "https://learn.365datascience.com/c/e32fc33ad2/"
+    evidence_path: ""

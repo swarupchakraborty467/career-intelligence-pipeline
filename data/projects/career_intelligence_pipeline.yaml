@@ -1,0 +1,30 @@
+id: "career_intelligence_pipeline"
+title: "Career Intelligence & Resume Automation Pipeline"
+domain: "Data Engineering & Workflow Automation"
+status: "in_progress"
+start_date: "2026-11"
+end_date: ""
+tools:
+  - "Python"
+  - "YAML"
+  - "Pydantic"
+  - "pytest"
+  - "GitHub Actions"
+  - "LaTeX"
+links:
+  github: "https://github.com/yourusername/career-intelligence-pipeline" # Update with your repo URL
+problem: >
+  Manual resume tailoring leads to scattered project evidence, version drift, and
+  unverified skill claims across job applications.
+methodology: >
+  Architected a relational YAML career database enforced by Pydantic v2 schema validation,
+  referential integrity checks, and automated pytest suites prior to document compilation.
+metrics:
+  - label: "Schema & referential validation coverage"
+    value: "100% automated gating"
+    verified: true
+resume_bullets:
+  - text: >
+      Engineered a relational career-data management pipeline in Python and YAML using Pydantic v2
+      to enforce referential integrity between skills, projects, and verified evidence.
+    tags: ["Python", "YAML", "Pydantic", "Data Quality"]
