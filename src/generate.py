@@ -14,21 +14,25 @@ except ImportError:
 TEMPLATES_DIR = ROOT_DIR / "templates"
 GENERATED_DIR = ROOT_DIR / "generated"
 
-LATEX_SUBS = [
-    (re.compile(r"\\"), r"\\textbackslash{}"),
-    (re.compile(r"([{}_#%&$])"), r"\\\1"),
-    (re.compile(r"~"), r"\~{}"),
-    (re.compile(r"\^"), r"\^{}"),
-]
+LATEX_ESCAPE_MAP = {
+    "\\": r"\textbackslash{}",
+    "{": r"\{",
+    "}": r"\}",
+    "_": r"\_",
+    "#": r"\#",
+    "%": r"\%",
+    "&": r"\&",
+    "$": r"\$",
+    "~": r"\~{}",
+    "^": r"\^{}",
+}
+LATEX_ESCAPE_RE = re.compile("|".join(re.escape(k) for k in LATEX_ESCAPE_MAP))
 
 
 def escape_latex(value):
     """Recursively escape LaTeX special characters in strings, lists, and dict values."""
     if isinstance(value, str):
-        out = value.strip()
-        for pattern, replacement in LATEX_SUBS:
-            out = pattern.sub(replacement, out)
-        return out
+        return LATEX_ESCAPE_RE.sub(lambda m: LATEX_ESCAPE_MAP[m.group(0)], value.strip())
     if isinstance(value, list):
         return [escape_latex(item) for item in value]
     if isinstance(value, dict):

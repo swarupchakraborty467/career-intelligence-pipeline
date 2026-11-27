@@ -21,14 +21,17 @@
 %---------- HEADER ----------
 \begin{center}
     {\Huge \bfseries \VAR{profile.name}} \\ \vspace{3pt}
-    \small \VAR{profile.location} $\cdot$ \VAR{profile.phone} $\cdot$
-    \href{mailto:\VAR{profile.email}}{\VAR{profile.email}} \\ \vspace{2pt}
+    \BLOCK{if profile.headline}
+        {\large \textbf{\VAR{profile.headline}}} \\ \vspace{4pt}
+    \BLOCK{endif}
+    \small \VAR{profile.location} \quad|\quad \VAR{profile.phone} \quad|\quad \href{mailto:\VAR{profile.email}}{\VAR{profile.email}} \\
     \BLOCK{if profile.links is mapping}
         \BLOCK{for label, url in profile.links.items()}
-            \href{\VAR{url}}{\VAR{url}}\BLOCK{if not loop.last} $\cdot$ \BLOCK{endif}
+            \href{\VAR{url}}{\VAR{url}}\BLOCK{if not loop.last} \quad|\quad \BLOCK{endif}
         \BLOCK{endfor}
     \BLOCK{endif}
 \end{center}
+\vspace{-6pt}
 
 %---------- SUMMARY ----------
 \section{Summary}
@@ -45,10 +48,14 @@
 %---------- PROJECTS ----------
 \section{Projects}
 \BLOCK{for proj in projects}
-\begin{tabularx}{\textwidth}{X r}
-    \textbf{\VAR{proj.title}} \textit{(\VAR{proj.tools | join(', ')})} & \textbf{\VAR{proj.start_date} -- \VAR{proj.end_date}} \\
-\end{tabularx}
-\vspace{-2pt}
+    \begin{tabularx}{\textwidth}{X r}
+        \textbf{\VAR{proj.title}} & \textbf{\VAR{proj.start_date} -- \VAR{proj.end_date or 'Present'}} \\
+    \end{tabularx}
+    \BLOCK{if proj.tools}
+        \vspace{-2pt}
+        \noindent\textit{\small (\VAR{proj.tools | join(', ')})} \\
+    \BLOCK{endif}
+    \vspace{-2pt}
 \begin{itemize}[leftmargin=0.18in, itemsep=1pt, parsep=0pt]
     \BLOCK{for bullet in proj.resume_bullets}
     \item \small{\VAR{bullet.text}}
@@ -69,7 +76,7 @@
 \section{Experience}
 \BLOCK{for exp in experience}
 \begin{tabularx}{\textwidth}{X r}
-    \textbf{\VAR{exp.role}} -- \VAR{exp.organization} & \textbf{\VAR{exp.start_date} -- \VAR{exp.end_date}} \\
+    \textbf{\VAR{exp.role}} -- \VAR{exp.organization} & \textbf{\VAR{exp.start_date} -- \VAR{exp.end_date or 'Present'}} \\
 \end{tabularx}
 \vspace{-2pt}
 \begin{itemize}[leftmargin=0.18in, itemsep=1pt, parsep=0pt]
@@ -86,7 +93,7 @@
 \BLOCK{for edu in education}
 \begin{tabularx}{\textwidth}{X r}
     \textbf{\VAR{edu.institution}} & \textbf{\VAR{edu.start_date} -- \VAR{edu.end_date}} \\
-    \textit{\VAR{edu.degree}} (\VAR{edu.grade}) & \\
+    \textit{\VAR{edu.degree}}\BLOCK{if edu.grade} ~\textbar~ \VAR{edu.grade}\BLOCK{endif} & \\
 \end{tabularx}
 \BLOCK{if edu.relevant_coursework}
 \vspace{-2pt}
