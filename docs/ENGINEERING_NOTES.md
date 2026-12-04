@@ -30,3 +30,21 @@ flowchart LR
 ### 4. Horizontal Overflow Between Long Tech Stacks and Right-Aligned Dates
 * **The Challenge:** Placing long tool lists inline next to project titles inside a two-column `tabularx` header caused wide tool strings (e.g., `Python, SQL, Google Cloud Storage, BigQuery, Apache Airflow, Docker, Looker Studio`) to collide with right-aligned date ranges (`2026-11 -- Present`).
 * **The Solution:** Decoupled the project header into a clean two-tier hierarchy: a `tabularx` row reserving the right column strictly for dates, followed by a dedicated, wrapping italicized line for parenthesized tool stacks (`\noindent\textit{\small (...)}`).
+
+---
+
+## Phase 3: CI/CD Automation & Auto-Build Challenges
+
+Automating PDF compilation via GitHub Actions (`.github/workflows/build_resume.yml`) introduced operational edge cases around runner efficiency, commit loops, and concurrent remote pushes.
+
+### 5. Preventing Infinite CI/CD Commit Loops (`github-actions[bot]`)
+* **The Challenge:** Configuring the workflow to auto-commit `generated/master_resume.pdf` back to `main` after `pdflatex` compilation risks triggering an infinite recursive loop where each bot commit spawns another workflow run.
+* **The Solution:** Implemented dual safeguards in `.github/workflows/build_resume.yml`: appended `[skip ci]` to the automated commit message (`chore(ci): auto-compile master_resume.pdf [skip ci]`) and scoped the `on.push.paths` trigger strictly to source directories (`data/**`, `templates/**`, `src/**`, `tests/**`, `requirements.txt`), excluding `generated/**`.
+
+### 6. Minimizing Ubuntu Runner Overhead for LaTeX (`pdflatex`)
+* **The Challenge:** Installing the full `texlive-full` distribution on GitHub-hosted `ubuntu-latest` runners downloads over 4 GB of packages, inflating CI build times by several minutes per push.
+* **The Solution:** Installed only the minimal modular TeX Live subset (`texlive-latex-base`, `texlive-latex-recommended`, `texlive-latex-extra`, `texlive-fonts-recommended`) with `--no-install-recommends`, cutting environment provisioning down to ~45 seconds while supporting `tabularx`, `enumitem`, `titlesec`, and `hyperref`.
+
+### 7. Concurrent Remote History Divergence During Bot Auto-Commits
+* **The Challenge:** Pushing documentation updates (`README.md`) locally while `github-actions[bot]` simultaneously pushed a newly compiled `generated/master_resume.pdf` to `main` caused a non-fast-forward `fetch first` rejection.
+* **The Solution:** Standardized on `git pull --rebase origin main` before pushing concurrent local documentation edits, keeping the `main` commit history linear without redundant merge commits.
