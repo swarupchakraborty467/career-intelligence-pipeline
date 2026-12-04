@@ -3,7 +3,7 @@ education:
     institution: "Institute of Engineering & Management (IEM), Kolkata"
     degree: "B.Tech in Computer Science and Technology"
     start_date: "2023-06"
-    end_date: "2027-05"
+    end_date: ""
     status: "in_progress"
     grade: "7.1 CGPA" 
     relevant_coursework:

@@ -8,3 +8,7 @@ A structured, data-driven "Living Resume" system that treats career management a
 - **Automated Resume Engine (`templates/` & `generated/`):** Jinja2 + LaTeX pipeline generating clean, version-controlled Master and role-targeted resumes.
 - **CI/CD Automation (`.github/workflows/`):** Automated testing (`pytest`), schema gating, and PDF compilation triggered via GitHub Actions.
 - **Career Analytics & JD Tailoring:** Keyword-coverage scoring, skill-gap identification, and evidence-grounded bullet prioritization.
+
+## Engineering Challenges & Solutions
+
+For a deep dive into the Python regex escaping, Jinja2 delimiter configuration, and LaTeX typesetting issues solved while building this pipeline, see [Engineering Challenges & Solutions](docs/ENGINEERING_NOTES.md).
