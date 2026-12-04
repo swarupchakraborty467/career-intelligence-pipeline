@@ -1,4 +1,6 @@
-# Career Intelligence & Resume Automation Pipeline
+﻿# Career Intelligence & Resume Automation Pipeline
+
+![Build & Validate Career Resume](https://github.com/swarupchakraborty467/career-intelligence-pipeline/actions/workflows/build_resume.yml/badge.svg)
 
 A structured, data-driven "Living Resume" system that treats career management as a data engineering and CI/CD workflow. Instead of manually editing static documents for every job application, verified skills, projects, certifications, and metrics are maintained in a relational YAML database and compiled automatically into ATS-friendly PDF resumes.
 
