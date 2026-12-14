@@ -28,3 +28,8 @@ resume_bullets:
       Engineered a relational career-data management pipeline in Python and YAML using Pydantic v2
       to enforce referential integrity between skills, projects, and verified evidence.
     tags: ["Python", "YAML", "Pydantic", "Data Quality"]
+  - text: >
+      Built a deterministic Jinja2 and LaTeX typesetting engine featuring a single-pass character 
+      escaper and custom macro delimeters, eliminating manual formatting drift and compiling 
+      recruiter-ready PDFs automatically.
+    tags: ["Python", "Jinja2", "LaTeX", "Automation"]

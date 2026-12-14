@@ -14,14 +14,14 @@ certifications:
     evidence_path: ""
 
   - id: "sql_certification"
-    name: "SQL_by_365_DataScience"
+    name: "SQL by 365 DataScience"
     issuer: "365 Data Science"
     issue_date: "2026-06-02"
     credential_url: "https://learn.365datascience.com/c/aedb712dfa/"
     evidence_path: ""
 
   - id: "advanced_sql_certification"
-    name: "Advanced_SQL_by_365_DataScience"
+    name: "Advanced SQL by 365 DataScience"
     issuer: "365 Data Science"
     issue_date: "2026-06-08"
     credential_url: "https://learn.365datascience.com/c/e32fc33ad2/"
