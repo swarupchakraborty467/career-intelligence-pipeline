@@ -12,6 +12,7 @@ class Profile(BaseModel):
     phone: str
     links: dict[str, HttpUrl]
     summary: str = Field(..., min_length=20)
+    photo_path: Optional[str] = None
 
 
 class EducationItem(BaseModel):

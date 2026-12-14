@@ -5,6 +5,7 @@
 \usepackage[colorlinks=true, urlcolor=blue, pdfnewwindow=true]{hyperref}
 \usepackage{titlesec}
 \usepackage{tabularx}
+\usepackage{graphicx}
 
 \pagestyle{empty}
 \raggedbottom
@@ -19,20 +20,46 @@
 \begin{document}
 
 %---------- HEADER ----------
+\BLOCK{if profile.photo_path}
+\noindent
+\begin{minipage}[t]{0.73\textwidth}
+    \vspace{0pt}
+    {\Huge \bfseries \VAR{profile.name}} \\[4pt]
+    \BLOCK{if profile.headline}
+        {\large \textbf{\VAR{profile.headline}}} \\[5pt]
+    \BLOCK{endif}
+    {\small \VAR{profile.location} \quad\textbar\quad \VAR{profile.phone} \quad\textbar\quad \href{mailto:\VAR{profile.email}}{\VAR{profile.email}}} \\[4pt]
+    \BLOCK{if profile.links is mapping}
+        {\small
+        \BLOCK{for label, url in profile.links.items()}
+            \textbf{\VAR{label | title}:} \href{\VAR{url}}{\VAR{url}}\BLOCK{if not loop.last} \\[2pt] \BLOCK{endif}
+        \BLOCK{endfor}
+        }
+    \BLOCK{endif}
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.24\textwidth}
+    \vspace{0pt}
+    \raggedleft
+    \includegraphics[width=2.7cm, height=3.2cm, keepaspectratio]{\VAR{profile.photo_path}}
+\end{minipage}
+\vspace{2pt}
+\BLOCK{else}
 \begin{center}
     {\Huge \bfseries \VAR{profile.name}} \\ \vspace{3pt}
     \BLOCK{if profile.headline}
         {\large \textbf{\VAR{profile.headline}}} \\ \vspace{4pt}
     \BLOCK{endif}
-    \small \VAR{profile.location} \quad|\quad \VAR{profile.phone} \quad|\quad \href{mailto:\VAR{profile.email}}{\VAR{profile.email}} \\
+    {\small \VAR{profile.location} \quad\quad \VAR{profile.phone} \quad\quad \href{mailto:\VAR{profile.email}}{\VAR{profile.email}}} \\
     \BLOCK{if profile.links is mapping}
         \BLOCK{for label, url in profile.links.items()}
-            \href{\VAR{url}}{\VAR{url}}\BLOCK{if not loop.last} \quad|\quad \BLOCK{endif}
+            \href{\VAR{url}}{\VAR{url}}\BLOCK{if not loop.last} \quad\quad \BLOCK{endif}
         \BLOCK{endfor}
     \BLOCK{endif}
 \end{center}
 \vspace{-6pt}
-
+\BLOCK{endif}
+ 
 %---------- SUMMARY ----------
 \section{Summary}
 \small{\VAR{profile.summary}}
