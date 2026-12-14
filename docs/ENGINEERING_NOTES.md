@@ -31,20 +31,28 @@ flowchart LR
 * **The Challenge:** Placing long tool lists inline next to project titles inside a two-column `tabularx` header caused wide tool strings (e.g., `Python, SQL, Google Cloud Storage, BigQuery, Apache Airflow, Docker, Looker Studio`) to collide with right-aligned date ranges (`2026-11 -- Present`).
 * **The Solution:** Decoupled the project header into a clean two-tier hierarchy: a `tabularx` row reserving the right column strictly for dates, followed by a dedicated, wrapping italicized line for parenthesized tool stacks (`\noindent\textit{\small (...)}`).
 
+### 5. Baseline Misalignment & Row Stretching with Embedded Profile Photos (`tabularx` + `\includegraphics`)
+* **The Challenge:** Embedding a passport-sized photo (`assets/profile.jpg`) inside a two-column `tabularx` header caused LaTeX to align the bottom edge of `\includegraphics` with the text baseline, stretching the header row downward and forcing contact links and summary text to overlap vertically.
+* **The Solution:** Replaced the `tabularx` header layout with side-by-side top-aligned `minipage` containers (`\begin{minipage}[t]{0.73\textwidth}` and `\begin{minipage}[t]{0.24\textwidth}`) anchored by `\vspace{0pt}` on both columns, locking the top of the candidate's name to the top edge of the photo while stacking profile links cleanly underneath.
+
+### 6. Decoupling Data-Layer Schema Integrity from Presentation-Layer Omissions
+* **The Challenge:** Attempting to hide certification issue dates on the rendered PDF by blanking `issue_date` values in `data/certifications.yaml` triggered a Pydantic `date_from_datetime_parsing` validation failure, which cascaded into `unknown evidence_ref` errors across all dependent entries in `data/skills.yaml`.
+* **The Solution:** Preserved complete, schema-valid `YYYY-MM-DD` dates in `data/certifications.yaml` as the single source of truth for validation and future filtering, and removed `(\VAR{cert.issue_date})` exclusively from the presentation loop in `templates/master_resume.tex`.
+
 ---
 
 ## Phase 3: CI/CD Automation & Auto-Build Challenges
 
 Automating PDF compilation via GitHub Actions (`.github/workflows/build_resume.yml`) introduced operational edge cases around runner efficiency, commit loops, and concurrent remote pushes.
 
-### 5. Preventing Infinite CI/CD Commit Loops (`github-actions[bot]`)
+### 7. Preventing Infinite CI/CD Commit Loops (`github-actions[bot]`)
 * **The Challenge:** Configuring the workflow to auto-commit `generated/master_resume.pdf` back to `main` after `pdflatex` compilation risks triggering an infinite recursive loop where each bot commit spawns another workflow run.
 * **The Solution:** Implemented dual safeguards in `.github/workflows/build_resume.yml`: appended `[skip ci]` to the automated commit message (`chore(ci): auto-compile master_resume.pdf [skip ci]`) and scoped the `on.push.paths` trigger strictly to source directories (`data/**`, `templates/**`, `src/**`, `tests/**`, `requirements.txt`), excluding `generated/**`.
 
-### 6. Minimizing Ubuntu Runner Overhead for LaTeX (`pdflatex`)
+### 8. Minimizing Ubuntu Runner Overhead for LaTeX (`pdflatex`)
 * **The Challenge:** Installing the full `texlive-full` distribution on GitHub-hosted `ubuntu-latest` runners downloads over 4 GB of packages, inflating CI build times by several minutes per push.
 * **The Solution:** Installed only the minimal modular TeX Live subset (`texlive-latex-base`, `texlive-latex-recommended`, `texlive-latex-extra`, `texlive-fonts-recommended`) with `--no-install-recommends`, cutting environment provisioning down to ~45 seconds while supporting `tabularx`, `enumitem`, `titlesec`, and `hyperref`.
 
-### 7. Concurrent Remote History Divergence During Bot Auto-Commits
+### 9. Concurrent Remote History Divergence During Bot Auto-Commits
 * **The Challenge:** Pushing documentation updates (`README.md`) locally while `github-actions[bot]` simultaneously pushed a newly compiled `generated/master_resume.pdf` to `main` caused a non-fast-forward `fetch first` rejection.
 * **The Solution:** Standardized on `git pull --rebase origin main` before pushing concurrent local documentation edits, keeping the `main` commit history linear without redundant merge commits.
